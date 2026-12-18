@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BA$H CRYPTO TRADING – Market Overview</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+:root{--bg:#080808;--panel:#141414;--panel2:#202020;--text:#f5f5f5;--muted:#a3a3a3;--green:#24d6a1;--accent:#ffd21f;--red:#ff6b7a;--line:#343434;--blue:#ffd21f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px Inter,system-ui,Arial,sans-serif}
+header{height:72px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 5%;position:sticky;top:0;background:#080808ee;backdrop-filter:blur(12px);z-index:2}
+.brand{display:flex;align-items:center;gap:11px;font-weight:900;font-size:18px;letter-spacing:.3px}.brand img{width:43px;height:43px;object-fit:cover;object-position:28% 35%;border-radius:50%;border:2px solid var(--accent);box-shadow:0 0 18px #ffd21f55}.brand span{color:var(--accent)}.status{color:var(--muted);font-size:12px}.wrap{max-width:1320px;margin:auto;padding:28px 5% 60px}.hero{overflow:hidden;border:1px solid #6f5720;border-radius:16px;margin:4px 0 28px;background:#050505;box-shadow:0 14px 45px #0009}.hero img{display:block;width:100%;height:auto;max-height:620px;object-fit:contain}
+h1{font-size:32px;margin:0 0 8px;letter-spacing:-1px}.sub{color:var(--muted);margin:0 0 28px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.metric-label{color:var(--muted);font-size:12px}.metric{font-size:25px;font-weight:750;margin-top:8px}.metric-note{font-size:12px;color:var(--muted);margin-top:5px}
+.panel{margin-top:16px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.panel h2{font-size:17px;margin:0}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:650px}th,td{text-align:right;padding:14px 10px;border-bottom:1px solid var(--line);white-space:nowrap}th:first-child,td:first-child{text-align:left}th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.7px}
+.coin{display:flex;align-items:center;gap:10px}.coin-symbol{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#29230b;font-weight:800;color:var(--accent);font-size:11px}.coin-name{font-weight:650}.symbol{color:var(--muted);font-size:12px;margin-left:5px}.positive{color:var(--green)}.negative{color:var(--red)}
+.grid2{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}.chartbox{height:280px}.news-item{padding:14px 0;border-bottom:1px solid var(--line)}.news-item:last-child{border:0}.news-source{color:var(--accent);font-size:11px;font-weight:700;text-transform:uppercase}.news-item a{display:block;color:var(--text);text-decoration:none;font-weight:650;margin:5px 0}.news-item a:hover{color:var(--accent)}.news-summary{color:var(--muted);font-size:12px;line-height:1.5}.news-date{font-size:11px;color:var(--muted);margin-top:6px}
+button,select{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:9px;padding:9px 12px;cursor:pointer}button:hover{border-color:var(--accent);color:var(--accent)}.foot{color:var(--muted);font-size:11px;line-height:1.6;margin-top:22px}.notice{background:#29230b;border:1px solid #806817;color:#ffe58a;padding:12px 14px;border-radius:10px;font-size:12px;margin-top:18px}
+.empty{color:var(--muted);padding:18px 0}
+
+input{display:block;width:100%;margin:6px 0 14px;background:#0b0b0b;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:11px}
+form button{background:#ffd21f;color:#111;font-weight:800;border-color:#ffd21f;margin-top:4px}.formMsg{font-size:12px;color:var(--accent);min-height:16px}
+.academy-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.academy-card{background:#1c1c1c;border:1px solid var(--line);border-radius:12px;padding:16px}.academy-number{color:var(--accent);font-weight:800;font-size:12px;letter-spacing:1px}.academy-card h3{margin:8px 0}.academy-card p{color:var(--muted);font-size:13px;line-height:1.55}.academy-card details{border-top:1px solid var(--line);padding-top:10px;font-size:12px}.academy-card summary{cursor:pointer;color:var(--accent);font-weight:700}
+ .payment-box{border:1px solid #806817;background:#171407;border-radius:12px;padding:16px;margin-top:16px}.wallet-address{font-family:ui-monospace,monospace;overflow-wrap:anywhere;background:#080808;border:1px solid var(--line);border-radius:8px;padding:12px;color:#ffe58a}.payment-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.payment-box button{background:var(--accent);color:#111;font-weight:800}.admin-payment-row button{margin:3px}
+@media(max-width:600px){.academy-grid{grid-template-columns:1fr}}
+
+@media(max-width:850px){.cards{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.wrap{padding-top:24px}}
+@media(max-width:480px){.cards{grid-template-columns:1fr 1fr}.metric{font-size:20px}h1{font-size:26px}.status{display:none}}
+</style></head>
+<body>
+<script>
+// Unterstützt sowohl das lokale Öffnen per Doppelklick als auch den Betrieb über FastAPI.
+(function () {
+  const assetBase = window.location.protocol === 'file:' ? '' : '/static/';
+  document.addEventListener('DOMContentLoaded', function () {
+    document.getElementById('brandLogo').src = assetBase + 'bash-logo.jpeg';
+     document.getElementById('brandBanner').src = assetBase + 'bash-banner.png';
+  });
+})();
+</script>
+<header><div class="brand"><img id="brandLogo" src="bash-logo.jpeg" alt="BA$H Logo"><div>BA$H <span>CRYPTO TRADING</span></div></div><div class="status" id="updated">Verbinde Marktdaten …</div></header>
+<main class="wrap">
+<section class="hero" aria-label="BA$H CRYPTO TRADING Banner"><img id="brandBanner" src="bash-banner.png" alt="BA$H CRYPTO TRADING – KRYPTO-TRADING AUF EINEM NEUEN LEVEL – NEW TRADER · NEW SUCCESS"></section>
+<h1>Marktübersicht</h1><p class="sub">Kursentwicklung, virtuelle Demo-Konten und aktuelle Branchenmeldungen.</p>
+
+<section class="panel" id="accountPanel">
+ <div class="panel-head"><h2>Dein Demo-Konto</h2><span class="status">Kostenlos · virtuelles Guthaben</span></div>
+ <div id="accountLoggedOut"><div class="grid2">
+  <form id="loginForm" class="card"><h2>Anmelden</h2><label class="metric-label">E-Mail-Adresse</label><input name="email" type="email" required autocomplete="email" placeholder="name@beispiel.de"><label class="metric-label">Passwort</label><input name="password" type="password" required autocomplete="current-password" placeholder="Dein Passwort"><button type="submit">Einloggen</button><p class="formMsg" id="loginMsg"></p></form>
+  <form id="registerForm" class="card"><h2>Konto erstellen</h2><label class="metric-label">E-Mail-Adresse</label><input name="email" type="email" required autocomplete="email" placeholder="name@beispiel.de"><label class="metric-label">Passwort (mind. 10 Zeichen)</label><input name="password" type="password" minlength="10" required autocomplete="new-password" placeholder="Sicheres Passwort"><button type="submit">Demo-Konto registrieren</button><p class="formMsg" id="registerMsg"></p></form>
+ </div></div>
+ <div id="accountLoggedIn" hidden><div class="cards" style="margin:0"><div class="card"><div class="metric-label">Angemeldet als</div><div class="metric" id="userEmail" style="font-size:16px">—</div></div><div class="card"><div class="metric-label">Virtuelles Startguthaben</div><div class="metric" id="demoBalance">10.000 USD</div><div class="metric-note">Nur zum Üben · kein echtes Geld</div></div>
+ <button id="logoutBtn" type="button">Abmelden</button></div>
+ <section class="payment-box" id="membershipPanel">
+  <h2>Crypto Academy Membership</h2>
+  <p><strong>€99.00 / 12 months</strong> · Bitcoin (BTC) only · Bitcoin network</p>
+  <p class="news-summary">Create an account or log in to request your annual membership. After creating a payment request, send the exact BTC amount shown to the receiving address below. Access is activated for 12 months only after manual payment verification.</p>
+  <div id="paymentLoggedOut" class="formMsg">Please log in or create an account to continue.</div>
+  <div id="paymentLoggedIn" hidden>
+   <div class="payment-actions"><button id="createPaymentBtn" type="button">Create BTC payment request</button><span id="paymentMsg" class="formMsg" aria-live="polite"></span></div>
+   <div id="paymentDetails" hidden>
+    <p>Payment request: <strong id="paymentId">—</strong></p>
+    <p>Send exactly: <strong id="paymentAmount">—</strong> BTC</p>
+    <p>Receiving wallet (Bitcoin network):</p><div class="wallet-address" id="paymentWallet">Loading wallet…</div>
+    <div class="payment-actions"><button id="copyWalletBtn" type="button">Copy wallet address</button></div>
+    <form id="txidForm"><label class="metric-label" for="txidInput">Bitcoin transaction ID (TXID)</label><input id="txidInput" name="txid" required minlength="64" maxlength="64" pattern="[A-Fa-f0-9]{64}" placeholder="Paste the 64-character transaction ID"><button type="submit">Submit TXID for review</button><p class="formMsg" id="txidMsg" aria-live="polite"></p></form>
+   </div>
+   <p id="academyAccessMsg" class="formMsg" aria-live="polite"></p>
+  </div>
+ </section>
+ <section class="payment-box" id="xautDemoPanel">
+  <h2>XAUT · Tether Gold – Demo Trading</h2>
+  <p class="news-summary">Bitte zuerst im Demo-Konto anmelden. Der Handel verwendet ausschließlich virtuelles Guthaben.</p>
+  <p class="news-summary">Trade XAUT with virtual USD only. The reference price is fetched live; no real orders or gold ownership are created.</p>
+  <div class="cards" style="grid-template-columns:repeat(3,1fr)">
+   <div class="card"><div class="metric-label">XAUT reference price</div><div class="metric" id="xautPrice">Loading…</div><div class="metric-note" id="xautUpdated">CoinGecko reference</div></div>
+   <div class="card"><div class="metric-label">Your XAUT position</div><div class="metric" id="xautHolding">0.000000</div></div>
+   <div class="card"><div class="metric-label">Virtual USD balance</div><div class="metric" id="xautCash">—</div></div>
+  </div>
+  <div class="grid2" style="margin-top:14px">
+   <form id="xautBuyForm" class="card"><h3>Buy XAUT</h3><label class="metric-label">Quantity (XAUT)</label><input name="quantity" type="number" min="0.000001" step="0.000001" required placeholder="0.01"><button type="submit">Buy with demo funds</button></form>
+   <form id="xautSellForm" class="card"><h3>Sell XAUT</h3><label class="metric-label">Quantity (XAUT)</label><input name="quantity" type="number" min="0.000001" step="0.000001" required placeholder="0.01"><button type="submit">Sell from demo position</button></form>
+  </div>
+  <p class="formMsg" id="xautMsg" aria-live="polite"></p>
+  <h3>Recent XAUT demo trades</h3><div class="table-wrap"><table><thead><tr><th>Side</th><th>Quantity</th><th>Price</th><th>Total</th><th>Date</th></tr></thead><tbody id="xautTrades"><tr><td colspan="5">No XAUT demo trades yet.</td></tr></tbody></table></div>
+  <p class="foot">Simulation only: reference prices may be delayed or unavailable. No real XAUT is bought or sold.</p>
+ </section>
+ <section class="panel" id="adminPanel" hidden>
+  <div class="panel-head"><h2>Super-Admin · Kundenübersicht</h2><button id="adminReload" type="button">Liste aktualisieren</button></div>
+  <p class="news-summary">Geschützter Verwaltungsbereich. Hier siehst du registrierte Konten und deren Demo-Guthaben.</p>
+  <div class="table-wrap"><table><thead><tr><th>ID</th><th>E-Mail</th><th>Rolle</th><th>Demo-Guthaben</th><th>Registriert</th></tr></thead><tbody id="adminUsers"><tr><td colspan="5" class="empty">Noch nicht geladen.</td></tr></tbody></table></div>
+  <p class="formMsg" id="adminMsg" aria-live="polite"></p>
+  <h3>Academy payment requests</h3>
+  <div class="table-wrap"><table><thead><tr><th>Customer</th><th>EUR</th><th>BTC</th><th>TXID</th><th>Status</th><th>Action</th></tr></thead><tbody id="adminPayments"><tr><td colspan="6" class="empty">No payment requests loaded.</td></tr></tbody></table></div>
+  <p class="foot">Always verify the transaction independently on the Bitcoin blockchain: correct receiving address, exact amount and confirmations. Only then approve access.</p>
+ </section>
+ <div class="foot">Demo-Konten dienen ausschließlich zum Üben. Keine Einzahlungen, Auszahlungen oder echten Trades.</div>
+</section>
+<section class="panel" id="academy"><div class="panel-head"><h2>Crypto Academy</h2><span class="status">Knowledge · Fundamentals · Risk Awareness</span></div><p class="news-summary">Learn step by step how cryptocurrencies and the crypto market work. These lessons are educational and are not investment recommendations.</p><div class="academy-grid">
+ <article class="academy-card"><div class="academy-number">01</div><h3>What Are Cryptocurrencies?</h3><p>Digital assets, decentralization and sending value around the world.</p><details><summary>Open lesson</summary><p>Cryptocurrencies are digital assets that use cryptography to help secure transactions. Many operate on decentralized networks without direct control by a single bank or government. They can be transferred across borders, subject to the network's rules, fees and applicable laws.</p></details></article>
+ <article class="academy-card"><div class="academy-number">02</div><h3>How Do Cryptocurrencies Work?</h3><p>Blockchain, transactions and network verification.</p><details><summary>Open lesson</summary><p>Many cryptocurrencies use blockchain technology. A blockchain is a digital ledger shared across a network of computers. Transactions are checked according to the network's rules and recorded in blocks. Once confirmed, records are generally difficult to alter, although the exact design and security differ between networks.</p></details></article>
+ <article class="academy-card"><div class="academy-number">03</div><h3>Bitcoin (BTC) — The First Cryptocurrency</h3><p>Bitcoin, its limited supply and the identity of its creator.</p><details><summary>Open lesson</summary><p>Bitcoin was the first widely adopted cryptocurrency and remains the best-known. It is sometimes described as “digital gold.” Its protocol sets a maximum supply of 21 million bitcoin. The creator used the name Satoshi Nakamoto; their real-world identity remains unknown.</p></details></article>
+ <article class="academy-card"><div class="academy-number">04</div><h3>Altcoins — Alternatives to Bitcoin</h3><p>Different crypto projects, use cases and risks.</p><details><summary>Open lesson</summary><p>Altcoins are cryptocurrencies other than Bitcoin. Thousands of projects exist, with different technologies and goals. Some offer useful applications, while others are experimental, have limited practical use or may fail. Research each project carefully; an altcoin is not automatically valuable or safe.</p></details></article>
+ <article class="academy-card"><div class="academy-number">05</div><h3>Why Do People Buy Cryptocurrencies?</h3><p>Speculation, payments, applications and long-term beliefs.</p><details><summary>Open lesson</summary><p>People buy cryptocurrencies for different reasons. Some hope their value will increase; others use them for payments, digital applications or access to blockchain-based services. Some view them as a long-term asset. Every use and investment involves risks, and future prices are never guaranteed.</p></details></article>
+ <article class="academy-card"><div class="academy-number">06</div><h3>Why Is the Crypto Market So Volatile?</h3><p>Price swings, potential losses and risk management.</p><details><summary>Open lesson</summary><p>Cryptocurrency prices can rise or fall sharply. Some assets have lost 50–80% of their value during severe market downturns. The possibility of large gains comes with the possibility of substantial losses. Learn about position sizing, stop-loss limitations and risk management before trading. Never trade with money you cannot afford to lose.</p></details></article>
+ <article class="academy-card"><div class="academy-number">07</div><h3>Crypto Wallets and Security</h3><p>Private keys, recovery phrases and protecting your funds.</p><details><summary>Open lesson</summary><p>A crypto wallet is an app or physical device that helps you manage the private keys used to access your crypto assets. Anyone who obtains your recovery phrase (also called a seed phrase) may be able to take control of your funds. Never share it, store it securely offline and be alert to fake support agents and phishing attempts. A wallet does not physically store coins; it manages access to them on the blockchain.</p></details></article>
+ <article class="academy-card"><div class="academy-number">08</div><h3>Cryptocurrency Exchanges</h3><p>Buying, selling and trading digital assets.</p><details><summary>Open lesson</summary><p>Cryptocurrency exchanges are websites or apps where users can buy, sell or exchange crypto assets, sometimes using traditional currencies. Trading can create opportunities, but it can also lead to significant losses. Understand order types, fees, liquidity, platform security and market risk before placing a trade.</p></details></article>
+ </div><p class="news-summary">Education first. Trade responsibly. This material is for educational purposes only and does not constitute financial advice.</p></section>
+
+<section class="cards">
+<div class="card"><div class="metric-label">Bitcoin (BTC)</div><div class="metric" id="btc">$—</div><div class="metric-note" id="btcchange">—</div></div>
+<div class="card"><div class="metric-label">Ethereum (ETH)</div><div class="metric" id="eth">$—</div><div class="metric-note" id="ethchange">—</div></div>
+<div class="card"><div class="metric-label">Größtes 24h-Volumen</div><div class="metric" id="volume">—</div><div class="metric-note">Unter den angezeigten Coins</div></div>
+<div class="card"><div class="metric-label">Datenbankstatus</div><div class="metric" id="dbstatus">—</div><div class="metric-note">Kurs-Snapshots werden gespeichert</div></div>
+</section>
+<section class="panel">
+<div class="panel-head"><h2>Top Kryptowährungen</h2><button onclick="refresh()">Daten aktualisieren</button></div>
+<div class="table-wrap"><table><thead><tr><th>Asset</th><th>Preis (USD)</th><th>24h</th><th>24h Hoch</th><th>24h Tief</th><th>Volumen (24h)</th></tr></thead><tbody id="markets"><tr><td colspan="6" class="empty">Lade Marktdaten …</td></tr></tbody></table></div>
+</section>
+<div class="grid2">
+<section class="panel"><div class="panel-head"><h2>Bitcoin – gespeicherter Kursverlauf</h2><span class="status">Letzte 24 Stunden*</span></div><div class="chartbox"><canvas id="chart"></canvas></div><div class="foot">*Die Grafik zeigt gespeicherte Messpunkte seit dem Start dieser Plattform. Sie füllt sich mit der Zeit.</div></section>
+<section class="panel"><div class="panel-head"><h2>Crypto-News</h2><span class="status">Externe Quellen</span></div><div id="news"><div class="empty">Lade Nachrichten …</div></div></section>
+</div>
+<div class="notice"><b>Hinweis:</b> Kryptowährungen sind volatil und können erhebliche Verluste verursachen. Die angezeigten Daten dienen ausschließlich der Information und sind keine Anlageberatung. Diese Demo führt keine echten Kauf- oder Verkaufsaufträge aus.</div>
+<p class="foot">Kursdaten: CoinGecko API. Nachrichten: RSS-Feeds von CoinDesk und Decrypt. Artikel und Markeninhalte bleiben Eigentum der jeweiligen Herausgeber. Zusammenfassungen und Links führen zur Originalquelle.</p>
+
+<section class="panel" id="contact" aria-label="Contact BA$H CRYPTO TRADING">
+ <div class="panel-head"><h2>Contact BA$H CRYPTO TRADING</h2><span class="status">Get in touch</span></div>
+ <div class="grid2">
+  <div><p><strong>Phone:</strong> <a href="tel:+38349177662">+383 49 177 662</a></p>
+  <p><strong>WhatsApp:</strong> <a href="https://wa.me/4915225804968" target="_blank" rel="noopener noreferrer">+49 1522 5804968</a></p>
+  <p><strong>Email:</strong> <a href="mailto:bashcryptotrading01@gmail.com">bashcryptotrading01@gmail.com</a></p></div>
+  <div><p><strong>X:</strong> <a href="https://x.com/BFRANK2025" target="_blank" rel="noopener noreferrer">@BFRANK2025</a></p>
+  <p><strong>Instagram:</strong> <a href="https://www.instagram.com/bashkimfrank22/" target="_blank" rel="noopener noreferrer">@bashkimfrank22</a></p>
+  <p><strong>YouTube:</strong> <a href="https://youtube.com/@frankbashkim" target="_blank" rel="noopener noreferrer">@frankbashkim</a></p></div>
+ </div>
+</section>
+
+</main>
+<script>
+let chart;
+const money=n=>n==null?'—':new Intl.NumberFormat('de-DE',{style:'currency',currency:'USD',maximumFractionDigits:n<1?6:2}).format(n);
+const compact=n=>n==null?'—':new Intl.NumberFormat('de-DE',{notation:'compact',maximumFractionDigits:2}).format(n);
+function pct(n){if(n==null)return '—';return (n>=0?'+':'')+n.toFixed(2)+'%'}
+function cls(n){return n>=0?'positive':'negative'}
+async function loadMarkets(){
+ const r=await fetch('/api/markets'); if(!r.ok) throw new Error(await r.text()); const data=await r.json();
+ const tbody=document.getElementById('markets');
+ tbody.innerHTML=data.map(c=>`<tr><td><div class="coin"><div class="coin-symbol">${c.symbol.slice(0,3)}</div><div><span class="coin-name">${c.name}</span><span class="symbol">${c.symbol}</span></div></div></td><td>${money(c.price_usd)}</td><td class="${cls(c.change_24h)}">${pct(c.change_24h)}</td><td>${money(c.high_24h)}</td><td>${money(c.low_24h)}</td><td>${money(c.volume_24h)}</td></tr>`).join('');
+ const btc=data.find(x=>x.coin_id==='bitcoin'),eth=data.find(x=>x.coin_id==='ethereum');
+ if(btc){document.getElementById('btc').textContent=money(btc.price_usd);let el=document.getElementById('btcchange');el.textContent=pct(btc.change_24h);el.className='metric-note '+cls(btc.change_24h)}
+ if(eth){document.getElementById('eth').textContent=money(eth.price_usd);let el=document.getElementById('ethchange');el.textContent=pct(eth.change_24h);el.className='metric-note '+cls(eth.change_24h)}
+ const top=[...data].sort((a,b)=>(b.volume_24h||0)-(a.volume_24h||0))[0];document.getElementById('volume').textContent=top?compact(top.volume_24h)+' USD':'—';
+ document.getElementById('dbstatus').textContent='Aktiv';document.getElementById('updated').textContent='Zuletzt aktualisiert: '+new Date().toLocaleTimeString('de-DE');
+}
+async function loadHistory(){
+ const r=await fetch('/api/history/bitcoin');const d=await r.json();
+ const labels=d.map(x=>new Date(x.captured_at).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'}));
+ if(chart)chart.destroy();
+ chart=new Chart(document.getElementById('chart'),{type:'line',data:{labels,datasets:[{data:d.map(x=>x.price_usd),borderColor:'#ffd21f',backgroundColor:'#ffd21f22',fill:true,tension:.3,pointRadius:2}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:'#91a0bd'},grid:{color:'#26334d'}},y:{ticks:{color:'#91a0bd',callback:v=>'$'+v.toLocaleString('en-US')},grid:{color:'#26334d'}}}}});
+}
+async function loadNews(){
+ const r=await fetch('/api/news');const d=await r.json();const box=document.getElementById('news');
+ box.innerHTML=d.length?d.map(n=>`<div class="news-item"><div class="news-source">${n.source||'News'}</div><a href="${n.url}" target="_blank" rel="noopener noreferrer">${n.title}</a><div class="news-summary">${(n.summary||'').replace(/<[^>]*>/g,' ').slice(0,230)}</div><div class="news-date">${n.published||''}</div></div>`).join(''):'<div class="empty">Noch keine Nachrichten verfügbar. Bitte später erneut laden.</div>';
+}
+async function refresh(){try{await fetch('/api/refresh',{method:'POST'});await Promise.all([loadMarkets(),loadHistory(),loadNews()])}catch(e){alert('Aktualisierung fehlgeschlagen: '+e.message)}}
+
+async function loadXautDemo(){
+ const msg=document.getElementById('xautMsg');
+ try{const [pr,ar]=await Promise.all([fetch('/api/xaut/price'),fetch('/api/demo/xaut',{headers:authHeaders()})]);const price=await pr.json(),acct=await ar.json();if(!pr.ok)throw new Error(price.detail||'XAUT price unavailable');if(!ar.ok)throw new Error(acct.detail||'Demo account unavailable');
+ document.getElementById('xautPrice').textContent=money(price.price_usd);document.getElementById('xautUpdated').textContent='Reference · '+new Date().toLocaleTimeString('de-DE');document.getElementById('xautHolding').textContent=Number(acct.xaut_quantity).toFixed(6)+' XAUT';document.getElementById('xautCash').textContent=money(acct.demo_balance_usd);document.getElementById('demoBalance').textContent=money(acct.demo_balance_usd);
+ document.getElementById('xautTrades').innerHTML=acct.trades.length?acct.trades.map(t=>`<tr><td>${t.side==='buy'?'BUY':'SELL'}</td><td>${Number(t.quantity).toFixed(6)}</td><td>${money(t.price_usd)}</td><td>${money(t.total_usd)}</td><td>${new Date(t.created_at).toLocaleString('de-DE')}</td></tr>`).join(''):'<tr><td colspan="5">No XAUT demo trades yet.</td></tr>';
+ }catch(e){msg.textContent=e.message;}}
+async function submitXautTrade(side,form){const msg=document.getElementById('xautMsg');msg.textContent='Fetching reference price and processing demo trade…';try{const quantity=new FormData(form).get('quantity');const r=await fetch('/api/demo/xaut/trade',{method:'POST',headers:{...authHeaders(),'Content-Type':'application/json'},body:JSON.stringify({side,quantity})});const d=await r.json();if(!r.ok)throw new Error(d.detail||'Demo trade failed');msg.textContent=`${side==='buy'?'Bought':'Sold'} ${Number(d.quantity).toFixed(6)} XAUT at ${money(d.price_usd)}. Virtual total: ${money(d.total_usd)}.`;form.reset();await loadXautDemo();}catch(e){msg.textContent=e.message;}}
+document.getElementById('xautBuyForm').addEventListener('submit',e=>{e.preventDefault();submitXautTrade('buy',e.target)});
+document.getElementById('xautSellForm').addEventListener('submit',e=>{e.preventDefault();submitXautTrade('sell',e.target)});
+
+const authTokenKey='bash_cryto_demo_token';
+function authHeaders(){const t=localStorage.getItem(authTokenKey);return t?{'Authorization':'Bearer '+t}:{}}
+async function accountRequest(path,body){const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const d=await r.json();if(!r.ok)throw new Error(d.detail||'Anfrage fehlgeschlagen.');return d;}
+function showAccount(user){document.getElementById('accountLoggedOut').hidden=!!user;document.getElementById('accountLoggedIn').hidden=!user;document.getElementById('paymentLoggedOut').hidden=!!user;document.getElementById('paymentLoggedIn').hidden=!user;document.getElementById('adminPanel').hidden=!(user&&user.role==='admin');if(user){document.getElementById('userEmail').textContent=user.email+(user.role==='admin'?' · SUPER ADMIN':'');document.getElementById('demoBalance').textContent=money(user.demo_balance);loadAcademyAccess();loadXautDemo();if(user.role==='admin'){loadAdminUsers();loadAdminPayments();}}}
+async function loadAdminUsers(){const msg=document.getElementById('adminMsg'),body=document.getElementById('adminUsers');try{const r=await fetch('/api/admin/users',{headers:authHeaders()});const d=await r.json();if(!r.ok)throw new Error(d.detail||'Laden fehlgeschlagen');body.innerHTML=d.map(u=>`<tr><td>${u.id}</td><td>${u.email}</td><td>${u.role==='admin'?'Super Admin':'Kunde'}</td><td>${money(u.demo_balance)}</td><td>${new Date(u.created_at).toLocaleDateString('de-DE')}</td></tr>`).join('');msg.textContent=`${d.length} Konto/Konten geladen.`;}catch(e){msg.textContent=e.message;}}
+async function loadAdminPayments(){const body=document.getElementById('adminPayments');try{const r=await fetch('/api/admin/academy/payments',{headers:authHeaders()});const d=await r.json();if(!r.ok)throw new Error(d.detail||'Could not load payments');body.innerHTML=d.length?d.map(p=>`<tr><td>${p.email}</td><td>€${Number(p.price_eur).toFixed(2)}</td><td>${p.amount_btc??'—'}</td><td>${p.txid||'Not submitted'}</td><td>${p.status}</td><td>${p.status==='pending'&&p.txid?`<button onclick="reviewPayment(${p.id},'approve')">Approve</button><button onclick="reviewPayment(${p.id},'reject')">Reject</button>`:'—'}</td></tr>`).join(''):'<tr><td colspan="6">No requests yet.</td></tr>';}catch(e){body.innerHTML=`<tr><td colspan="6">${e.message}</td></tr>`;}}
+async function reviewPayment(id,decision){if(decision==='approve'&&!confirm('Only approve after independently verifying the BTC transaction, exact amount and confirmations. Continue?'))return;try{const r=await fetch(`/api/admin/academy/payments/${id}/${decision}`,{method:'POST',headers:{...authHeaders(),'Content-Type':'application/json'},body:'{}'});const d=await r.json();if(!r.ok)throw new Error(d.detail||'Request failed');await loadAdminPayments();alert(decision==='approve'?'Membership access activated for 12 months.':'Payment request rejected.');}catch(e){alert(e.message);}}
+async function loadAcademyAccess(){try{const r=await fetch('/api/academy/access',{headers:authHeaders()});const d=await r.json();document.getElementById('academyAccessMsg').textContent=d.active?'Membership active until '+new Date(d.expires_at).toLocaleDateString():'No active paid membership.';}catch(e){}}
+async function createPaymentRequest(){const msg=document.getElementById('paymentMsg');msg.textContent='Getting current BTC/EUR quote…';try{const r=await fetch('/api/academy/payment-request',{method:'POST',headers:authHeaders()});const d=await r.json();if(!r.ok)throw new Error(d.detail||'Could not create request');const cfg=await fetch('/api/payment-config').then(x=>x.json());document.getElementById('paymentId').textContent=d.payment_id;document.getElementById('paymentAmount').textContent=Number(d.amount_btc).toFixed(8);document.getElementById('paymentWallet').textContent=cfg.wallet_address;document.getElementById('paymentDetails').hidden=false;msg.textContent='Request created. The BTC quote is fixed in this request; send the exact amount.';window.currentPaymentId=d.payment_id;}catch(e){msg.textContent=e.message;}}
+document.getElementById('createPaymentBtn').addEventListener('click',createPaymentRequest);
+document.getElementById('copyWalletBtn').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('paymentWallet').textContent);document.getElementById('paymentMsg').textContent='Wallet address copied.';}catch(e){document.getElementById('paymentMsg').textContent='Please select and copy the wallet address manually.';}});
+document.getElementById('txidForm').addEventListener('submit',async e=>{e.preventDefault();const msg=document.getElementById('txidMsg');if(!window.currentPaymentId){msg.textContent='Create a payment request first.';return;}try{const txid=new FormData(e.target).get('txid').trim();const r=await fetch(`/api/academy/payment/${window.currentPaymentId}/txid`,{method:'POST',headers:{...authHeaders(),'Content-Type':'application/json'},body:JSON.stringify({txid})});const d=await r.json();if(!r.ok)throw new Error(d.detail||'Could not submit TXID');msg.textContent='TXID submitted. Your payment is awaiting manual review.';if(document.getElementById('adminPanel').hidden===false)loadAdminPayments();}catch(err){msg.textContent=err.message;}});
+document.getElementById('adminReload').addEventListener('click',()=>{loadAdminUsers();loadAdminPayments();});
+document.getElementById('registerForm').addEventListener('submit',async e=>{e.preventDefault();const f=new FormData(e.target),msg=document.getElementById('registerMsg');msg.textContent='Konto wird angelegt …';try{const d=await accountRequest('/api/register',{email:f.get('email'),password:f.get('password')});localStorage.setItem(authTokenKey,d.token);showAccount(d.user);e.target.reset();msg.textContent='Registrierung erfolgreich.';}catch(err){msg.textContent=err.message;}});
+document.getElementById('loginForm').addEventListener('submit',async e=>{e.preventDefault();const f=new FormData(e.target),msg=document.getElementById('loginMsg');msg.textContent='Anmeldung läuft …';try{const d=await accountRequest('/api/login',{email:f.get('email'),password:f.get('password')});localStorage.setItem(authTokenKey,d.token);showAccount(d.user);e.target.reset();msg.textContent='Erfolgreich angemeldet.';}catch(err){msg.textContent=err.message;}});
+document.getElementById('logoutBtn').addEventListener('click',async()=>{try{await fetch('/api/logout',{method:'POST',headers:authHeaders()});}catch(e){}localStorage.removeItem(authTokenKey);showAccount(null);});
+(async()=>{const t=localStorage.getItem(authTokenKey);if(!t)return;try{const r=await fetch('/api/me',{headers:authHeaders()});if(!r.ok)throw new Error();showAccount(await r.json());}catch(e){localStorage.removeItem(authTokenKey);showAccount(null);}})();
+
+(async()=>{try{await loadMarkets();await loadHistory();await loadNews();}catch(e){document.getElementById('markets').innerHTML='<tr><td colspan="6" class="empty">Noch keine Daten. Starte den Server und warte kurz oder aktualisiere.</td></tr>';document.getElementById('updated').textContent='Datenquelle momentan nicht erreichbar';}})();
+setInterval(()=>{loadMarkets().catch(()=>{});loadHistory().catch(()=>{});loadNews().catch(()=>{})},60000);
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const accountPanel = document.getElementById('accountPanel');
+  const loggedIn = document.getElementById('accountLoggedIn');
+  const membership = document.getElementById('membershipPanel');
+  const xaut = document.getElementById('xautDemoPanel');
+  if (accountPanel && loggedIn) {
+    if (membership && membership.parentElement !== accountPanel) {
+      accountPanel.insertBefore(membership, loggedIn.nextSibling);
+    }
+    if (xaut && xaut.parentElement !== accountPanel) {
+      accountPanel.insertBefore(xaut, membership ? membership.nextSibling : loggedIn.nextSibling);
+    }
+  }
+});
+</script>
+
+</body></html>
